@@ -6,12 +6,22 @@ EchoSRT 集成了 [faster-whisper](https://github.com/Systran/faster-whisper) �
 
 ## 架构概览
 
-```
-transcribe_audio() ──▶ WhisperModel.transcribe()
-  (模块级缓存)           (faster_whisper 后端)
-       ⬇                       ⬇
-  模型缓存管理           segments 生成器
-  _cached_model         (逐 segment yield)
+```mermaid
+flowchart TD
+    FuncA(["⚡ transcribe_audio()<br/>(模块级缓存)"])
+    FuncB(["🧠 WhisperModel.transcribe()<br/>(faster_whisper 后端)"])
+    
+    Cache["📦 模型缓存管理<br/>_cached_model"]
+    Generator[/"🔄 segments 生成器<br/>(逐 segment yield)"/]
+    
+    FuncA -- "调用" --> FuncB
+    FuncA -.-> Cache
+    FuncB -.-> Generator
+    
+    style FuncA fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
+    style FuncB fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
+    style Cache fill:#f4f4f4,stroke:#666,stroke-width:1px,stroke-dasharray: 5 5
+    style Generator fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
 ## 模型生命周期管理
