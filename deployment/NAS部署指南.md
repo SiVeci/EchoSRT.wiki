@@ -198,7 +198,7 @@ location /echosrt/ {
 <details>
 <summary><b>Q: 模型下载极慢？</b></summary>
 
-- 配置 HTTP 代理（参见 [代理配置](./代理与网络配置)）
+- 配置 HTTP 代理（参见 [代理配置](代理与网络配置)）
 - 手动下载模型文件放入 `models/` 目录
 - 使用国内 HuggingFace 镜像站
 </details>

@@ -41,12 +41,12 @@
 
 | 章节 | 说明 |
 |------|------|
-| [🚀 入门指南](getting-started/安装指南) | 安装、快速上手、配置详解 |
-| [📖 用户指南](user-guide/音频提取) | 工作区管理、音频提取、语音识别、翻译、下载 |
-| [🏗️ 架构设计](architecture/架构总览) | 架构全景、流水线调度、WebSocket 通信、状态管理 |
-| [📡 API 参考](api-reference/RESTAPI参考) | REST API 端点文档、WebSocket 消息格式 |
-| [🐳 部署运维](deployment/Docker部署) | Docker 部署、GPU 配置、NAS 指南、代理方案 |
-| [🛠️ 开发贡献](development/项目结构) | 项目结构、贡献指南、更新日志 |
+| [🚀 入门指南](安装指南) | 安装、快速上手、配置详解 |
+| [📖 用户指南](音频提取) | 工作区管理、音频提取、语音识别、翻译、下载 |
+| [🏗️ 架构设计](架构总览) | 架构全景、流水线调度、WebSocket 通信、状态管理 |
+| [📡 API 参考](RESTAPI参考) | REST API 端点文档、WebSocket 消息格式 |
+| [🐳 部署运维](Docker部署) | Docker 部署、GPU 配置、NAS 指南、代理方案 |
+| [🛠️ 开发贡献](项目结构) | 项目结构、贡献指南、更新日志 |
 
 ---
 
@@ -64,4 +64,4 @@ docker compose up -d
 open http://localhost:8000
 ```
 
-详细步骤请参阅 [快速上手](getting-started/快速上手)。
+详细步骤请参阅 [快速上手](快速上手)。
