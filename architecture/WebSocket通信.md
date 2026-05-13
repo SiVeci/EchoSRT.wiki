@@ -6,34 +6,45 @@ EchoSRT 使用 WebSocket 实现服务器与客户端的**全双工通信与状�
 
 ## 架构概览
 
+```mermaid
+flowchart TD
+    %% 前端发起连接
+    Frontend(["<b>💻 前端 main.js</b><br/>new WebSocket()"])
+    
+    %% 中间件与任务车间
+    Route["<b>🌐 WebSocket 路由</b><br/>ws/progress/:task_id"]
+    Workers{{"<b>🏭 Worker 车间</b><br/>extract / transcribe / translate"}}
+
+    %% 核心管理器
+    subgraph Manager ["📡 ConnectionManager (api/ws_manager.py)"]
+        direction TB
+        C["<b>active_connections: Dict[str, List[WebSocket]]</b><br/>task_abc ➔ [ws1, ws2] (一对多广播)"]
+        L["<b>locks: Dict[str, asyncio.Lock]</b><br/>每个 task 一个锁，防止并发写入冲突"]
+        S["<b>task_states: Dict[str, dict]</b><br/>缓存最新推送状态，用于状态断线重连同步"]
+        
+        %% 隐藏连线用于强制垂直对齐
+        C ~~~ L ~~~ S
+    end
+
+    %% 动作连线
+    Frontend -- "ws://host:8000/ws/progress/:task_id" --> Route
+    Route -- "⬆️ connect()" --> Manager
+    Workers -- "⬇️ send_json()" --> Manager
+    
+    %% 状态广播 (闭环回传给前端)
+    Manager -. "状态推送" .-> Frontend
+
+    %% 节点配色 (完美适配 GitHub Wiki)
+    style Frontend fill:#f0f7ff,stroke:#0366d6,stroke-width:2px
+    style Route fill:#f6f8fa,stroke:#d1d5da,stroke-width:2px
+    style Workers fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    
+    %% 管理器与内部字典着色
+    style Manager fill:#ffffff,stroke:#0366d6,stroke-width:2px
+    style C fill:#e1f5fe,stroke:#0288d1
+    style L fill:#fff8e1,stroke:#ffb300
+    style S fill:#e8f5e9,stroke:#388e3c
 ```
-┌──────────────────────────────────┐
-│  📡 ConnectionManager            │
-│  (api/ws_manager.py)             │
-│                                  │
-│  active_connections:             │
-│    Dict[str, List[WebSocket]]    │
-│    "task_abc" → [ws1, ws2]      │
-│                                  │
-│  locks: Dict[str, asyncio.Lock]  │
-│    每个 task 一个锁               │
-│                                  │
-│  task_states: Dict[str, dict]    │
-│    缓存最新推送状态                │
-└──────────┬───────────┬───────────┘
-           ⬆️ connect() ⬇️ send_json()
-┌──────────┴───────────┴───────────┐
-│  🌐 WS路由           🏭 Worker车间│
-│  ws/progress/:id     extract     │
-│                      transcribe  │
-│                      translate   │
-└──────────────────────────────────┘
-           ⬇️ ws://host:8000/ws/progress/:task_id
-┌──────────────────────────────────┐
-│  💻 前端 main.js                  │
-│  new WebSocket()                 │
-└──────────────────────────────────┘
-```</div>
 
 ---
 
