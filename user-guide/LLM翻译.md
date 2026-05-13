@@ -6,17 +6,32 @@ EchoSRT 集成 LLM（大语言模型）实现字幕翻译，支持任意 OpenAI 
 
 ## 翻译架构
 
-```
-📂 core/translate.py
-│
-├── run_llm_translation()  ── 核心调度函数
-│   ├── parse_srt()         ── 解析 SRT 为独立字幕块
-│   ├── translate_batch()   ── 异步并发翻译单个批次
-│   └── asyncio.gather()    ── N 个 Worker 并行处理
-│
-📥 输入: original.srt  ──▶  📤 输出: translated.srt
+```mermaid
+flowchart TD
+    Input(["📥 输入:<br/>original.srt"]) --> Main
 
-🤖 支持模型: OpenAI / DeepSeek / Claude / Ollama / ...
+    subgraph Module ["📂 core/translate.py"]
+        direction TB
+        Main["⚡ run_llm_translation()<br/>(核心调度函数)"]
+        
+        Step1["📝 parse_srt()<br/>解析 SRT 为独立字幕块"]
+        Step2["🔄 translate_batch()<br/>异步并发翻译单个批次"]
+        Step3["🚀 asyncio.gather()<br/>N 个 Worker 并行处理"]
+        
+        Main --- Step1
+        Main --- Step2
+        Main --- Step3
+    end
+
+    Main --> Output(["📤 输出:<br/>translated.srt"])
+
+    Models[/"🤖 支持模型:<br/>OpenAI / DeepSeek / Claude / Ollama / ..."/] -. "调用 API" .-> Step2
+
+    style Input fill:#f4f4f4,stroke:#666,stroke-width:2px
+    style Output fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style Module fill:#f6f8fa,stroke:#d1d5da,stroke-width:2px
+    style Main fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
+    style Models fill:#fff8e1,stroke:#ffb300,stroke-width:2px
 ```
 
 ## 翻译流程详解
