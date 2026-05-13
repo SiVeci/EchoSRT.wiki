@@ -193,4 +193,4 @@ ws.onerror = () => {
 ## 相关文档
 
 - [REST API 参考](RESTAPI参考) — HTTP 端点完整文档
-- [WebSocket 通信架构](../architecture/websocket) — 底层实现原理
+- [WebSocket 通信架构](WebSocket通信) — 底层实现原理

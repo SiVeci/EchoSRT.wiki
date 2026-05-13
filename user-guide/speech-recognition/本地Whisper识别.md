@@ -161,7 +161,7 @@ segments, info = _cached_model.transcribe(
 )
 ```
 
-完整参数说明见 [配置详解 → transcribe_settings](../../getting-started/配置详解#4-transcribe_settings--本地识别参数)。
+完整参数说明见 [配置详解 → transcribe_settings](配置详解#4-transcribe_settings--本地识别参数)。
 
 ### 常用场景参数组合
 

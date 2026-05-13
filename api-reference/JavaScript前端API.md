@@ -107,6 +107,6 @@ export const connectSystemDownloadMonitor = (modelId, onSuccess, onError) => {
 
 ## 相关文档
 
-- [REST API](rest-api) — 完整 HTTP 端点文档
-- [WebSocket 通信](../architecture/websocket) — 实时推送协议
-- [状态管理](../architecture/state-management) — 后端状态流转原理说明
+- [REST API](RESTAPI参考) — 完整 HTTP 端点文档
+- [WebSocket 通信](WebSocket通信) — 实时推送协议
+- [状态管理](状态管理) — 后端状态流转原理说明

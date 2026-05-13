@@ -180,5 +180,5 @@ EchoSRT 所有 HTTP 接口基于 FastAPI 构建，前端通过 `api.js` 中的�
 
 ## 相关文档
 
-- [WebSocket 通信](../architecture/websocket) — 实时推送协议
-- [流水线调度](../architecture/pipeline) — 任务执行流程
+- [WebSocket 通信](WebSocket通信) — 实时推送协议
+- [流水线调度](流水线引擎) — 任务执行流程
