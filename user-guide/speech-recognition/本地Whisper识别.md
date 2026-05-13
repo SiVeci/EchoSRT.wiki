@@ -4,51 +4,54 @@ EchoSRT 集成了 [faster-whisper](https://github.com/Systran/faster-whisper) �
 
 ---
 
-## 架构概览
+## 架构概览 (v1.1.1+ 物理隔离)
+
+从 v1.1.1 起，EchoSRT 引入了**独立子进程推理架构**。Whisper 推理不再运行在 Web 主进程中，而是通过 `multiprocessing` 运行在隔离的子进程中。
 
 ```mermaid
 flowchart TD
-    FuncA(["⚡ transcribe_audio()<br/>(模块级缓存)"])
-    FuncB(["🧠 WhisperModel.transcribe()<br/>(faster_whisper 后端)"])
+    Main(["🌐 FastAPI 主进程"])
+    Worker(["🧠 Whisper 推理子进程"])
     
-    Cache["📦 模型缓存管理<br/>_cached_model"]
-    Generator[/"🔄 segments 生成器<br/>(逐 segment yield)"/]
+    Q_Task[("📥 任务 IPC 队列")]
+    Q_Result[("📤 结果 IPC 队列")]
     
-    FuncA -- "调用" --> FuncB
-    FuncA -.-> Cache
-    FuncB -.-> Generator
+    Main -- "投递任务Payload" --> Q_Task
+    Q_Task -- "轮询获取" --> Worker
+    Worker -- "实时进度推送" --> Q_Result
+    Q_Result -- "监听并广播" --> Main
     
-    style FuncA fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
-    style FuncB fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
-    style Cache fill:#f4f4f4,stroke:#666,stroke-width:1px,stroke-dasharray: 5 5
-    style Generator fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    subgraph SubProcess ["独立子进程 (Memory Isolation)"]
+        Worker
+        Cache["📦 模型加载 (VRAM/RAM)"]
+    end
+    
+    style Main fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
+    style Worker fill:#fff8e1,stroke:#ffb300,stroke-width:2px
+    style SubProcess fill:#fafafa,stroke:#999,stroke-dasharray: 5 5
 ```
 
-## 模型生命周期管理
+## 模型生命周期与显存管理
 
-### 单例缓存策略
+### 独立进程隔离
 
-`whisper_engine.py` 使用模块级变量 `_cached_model` 维护一个模型实例，避免每次识别都重新加载。模型切换时自动释放旧模型并加载新模型：
+这种架构彻底解决了 AI 推理中常见的几个痛点：
+1. **彻底的显存释放**：Python 的垃圾回收（GC）有时无法完全释放 C 扩展占用的显存。通过销毁整个子进程，操作系统可以强制回收所有 VRAM 资源。
+2. **5 分钟自动销毁机制**：子进程在空闲 5 分钟后会自动执行 `sys.exit(0)` 退出。主进程在下一次任务到来时会自动拉起新进程。
+3. **主进程稳定性**：即使推理引擎发生 Segmentation Fault（段错误）或 OOM（内存溢出），只会导致子进程崩溃，Web UI 依然能正常响应并报告错误。
+
+### 加载逻辑
 
 ```python
-_cached_model = None         # 当前加载的 WhisperModel 实例
-_cached_model_params = None  # 缓存参数: (model_size, device, compute_type, download_root)
-
-def transcribe_audio(audio_path, model_settings, transcribe_settings, vad_settings, system_config):
-    global _cached_model, _cached_model_params
-
-    current_params = (model_size, device, compute_type, custom_model_dir)
-
-    # 仅当模型参数发生变化时才重新加载
-    if _cached_model is None or _cached_model_params != current_params:
-        print(f"[*] 正在加载 Whisper 模型 ({model_size}) 到 {device.upper()} ({compute_type})...")
-        _cached_model = WhisperModel(model_size, device=device, ...)
-        _cached_model_params = current_params
-
-    segments, info = _cached_model.transcribe(audio_path, **transcribe_kwargs, **vad_settings)
-    print(f"[*] 识别到语言: {info.language} (概率: {info.language_probability:.2f})")
-    return segments
+# api/workers/transcribe.py
+def ensure_worker_running():
+    global whisper_process, whisper_task_queue, whisper_result_queue
+    if whisper_process is None or not whisper_process.is_alive():
+        whisper_process = Process(target=worker_process_loop, ...)
+        whisper_process.start()
 ```
+
+加载时，子进程会检查 `_cached_model_params`，只有当模型尺寸或设备参数改变时才会重新加载权重文件。
 
 ### 设备自动检测
 
@@ -158,7 +161,7 @@ segments, info = _cached_model.transcribe(
 )
 ```
 
-完整参数说明见 [配置详解 → transcribe_settings](../../getting-started/configuration#4-transcribe_settings--本地识别参数)。
+完整参数说明见 [配置详解 → transcribe_settings](../../getting-started/配置详解#4-transcribe_settings--本地识别参数)。
 
 ### 常用场景参数组合
 

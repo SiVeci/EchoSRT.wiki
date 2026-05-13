@@ -124,6 +124,32 @@ EchoSRT 所有 HTTP 接口基于 FastAPI 构建，前端通过 `api.js` 中的�
 
 ---
 
+## 📂 媒体库 API (v1.2.0+)
+
+### GET `/api/library/paths`
+获取当前配置的媒体库扫描路径列表。
+
+### POST `/api/library/paths`
+添加新的扫描路径。
+**请求体**: `{"path": "/absolute/path/to/media"}`
+
+### DELETE `/api/library/paths`
+移除指定的扫描路径。
+**请求体**: `{"path": "/absolute/path/to/media"}`
+
+### POST `/api/library/scan`
+触发全量异步扫描。
+**响应**: `{ "new_files": [...], "total_discoveries": 10 }`
+
+### GET `/api/library/discoveries`
+获取所有已扫描到的、尚未导入任务的文件列表。
+
+### POST `/api/library/import`
+批量将扫描发现的文件导入为工作区任务。
+**请求体**: `{"paths": ["/path/1", "/path/2"]}`
+
+---
+
 ## 系统
 
 ### GET `/api/system/info`
