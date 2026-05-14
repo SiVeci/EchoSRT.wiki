@@ -21,7 +21,7 @@
 | 架构层 | 技术选型 |
 | :--- | :--- |
 | **前端** | Vue 3 + Element Plus |
-| **后端** | FastAPI (Python 3.10+) + asyncio |
+| **后端** | FastAPI (Python 3.9 - 3.13) + asyncio |
 | **引擎** | FFmpeg + faster-whisper (CTranslate2) + OpenAI SDK |
 | **通信** | REST API + WebSocket |
 | **部署** | Docker / Docker Compose + NVIDIA Container Toolkit |
