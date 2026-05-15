@@ -1,4 +1,4 @@
-# [NAS] NAS 部署指南
+# <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M3 2.5h10a1 1 0 011 1v3a1 1 0 01-1 1H3a1 1 0 01-1-1v-3a1 1 0 011-1zM3 8.5h10a1 1 0 011 1v3a1 1 0 01-1 1H3a1 1 0 01-1-1v-3a1 1 0 011-1zM5 5h.01M5 11h.01" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  NAS 部署指南
 
 本指南针对群晖 (Synology)、威联通 (QNAP)、Unraid 等常见家用 NAS 系统，提供详细的 EchoSRT 部署步骤。
 

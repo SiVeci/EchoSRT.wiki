@@ -1,4 +1,4 @@
-# [WebSocket] WebSocket 通信
+# <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M10 3.5a4 4 0 010 5.65L8.6 10.5M6 12.5a4 4 0 010-5.65L7.4 5.5" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  WebSocket 通信
 
 EchoSRT 使用 WebSocket 实现服务器与客户端的**全双工通信与状态同步**，将流水线各阶段的实时进度与流式传输数据即时传递到浏览器。
 
@@ -9,14 +9,14 @@ EchoSRT 使用 WebSocket 实现服务器与客户端的**全双工通信与状�
 ```mermaid
 flowchart TD
     %% 前端发起连接
-    Frontend(["<b>[UI] 前端 main.js</b><br/>new WebSocket()"])
+    Frontend(["<b>⊡ 前端 main.js</b><br/>new WebSocket()"])
     
     %% 中间件与任务车间
-    Route["<b>[Net] WebSocket 路由</b><br/>ws/progress/:task_id"]
-    Workers{{"<b>[Worker] Worker 车间</b><br/>extract / transcribe / translate"}}
+    Route["<b>◎ WebSocket 路由</b><br/>ws/progress/:task_id"]
+    Workers{{"<b>◆ Worker 车间</b><br/>extract / transcribe / translate"}}
 
     %% 核心管理器
-    subgraph Manager ["[WebSocket] ConnectionManager (api/ws_manager.py)"]
+    subgraph Manager ["⬡ ConnectionManager (api/ws_manager.py)"]
         direction TB
         C["<b>active_connections: Dict[str, List[WebSocket]]</b><br/>task_abc ➔ [ws1, ws2] (一对多广播)"]
         L["<b>locks: Dict[str, asyncio.Lock]</b><br/>每个 task 一个锁，防止并发写入冲突"]
