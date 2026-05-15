@@ -1,4 +1,4 @@
-# 🏠 NAS 部署指南
+# [NAS] NAS 部署指南
 
 本指南针对群晖 (Synology)、威联通 (QNAP)、Unraid 等常见家用 NAS 系统，提供详细的 EchoSRT 部署步骤。
 

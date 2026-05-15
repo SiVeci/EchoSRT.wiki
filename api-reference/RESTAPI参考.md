@@ -124,7 +124,7 @@ EchoSRT 所有 HTTP 接口基于 FastAPI 构建，前端通过 `api.js` 中的�
 
 ---
 
-## 📂 媒体库 API (v1.2.0+)
+## [Media] 媒体库 API (v1.2.0+)
 
 ### GET `/api/library/paths`
 获取当前配置的媒体库扫描路径列表。

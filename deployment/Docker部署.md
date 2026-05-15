@@ -1,4 +1,4 @@
-# 🐳 Docker 部署
+# [Docker] Docker 部署
 
 EchoSRT 提供预构建的 Docker 镜像，支持一键启动 CPU 或 GPU 版本，适配各类 NAS 和服务器环境。
 

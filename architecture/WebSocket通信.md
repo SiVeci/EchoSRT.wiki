@@ -1,4 +1,4 @@
-# 🔌 WebSocket 通信
+# [WebSocket] WebSocket 通信
 
 EchoSRT 使用 WebSocket 实现服务器与客户端的**全双工通信与状态同步**，将流水线各阶段的实时进度与流式传输数据即时传递到浏览器。
 
@@ -9,14 +9,14 @@ EchoSRT 使用 WebSocket 实现服务器与客户端的**全双工通信与状�
 ```mermaid
 flowchart TD
     %% 前端发起连接
-    Frontend(["<b>💻 前端 main.js</b><br/>new WebSocket()"])
+    Frontend(["<b>[UI] 前端 main.js</b><br/>new WebSocket()"])
     
     %% 中间件与任务车间
-    Route["<b>🌐 WebSocket 路由</b><br/>ws/progress/:task_id"]
-    Workers{{"<b>🏭 Worker 车间</b><br/>extract / transcribe / translate"}}
+    Route["<b>[Net] WebSocket 路由</b><br/>ws/progress/:task_id"]
+    Workers{{"<b>[Worker] Worker 车间</b><br/>extract / transcribe / translate"}}
 
     %% 核心管理器
-    subgraph Manager ["📡 ConnectionManager (api/ws_manager.py)"]
+    subgraph Manager ["[WebSocket] ConnectionManager (api/ws_manager.py)"]
         direction TB
         C["<b>active_connections: Dict[str, List[WebSocket]]</b><br/>task_abc ➔ [ws1, ws2] (一对多广播)"]
         L["<b>locks: Dict[str, asyncio.Lock]</b><br/>每个 task 一个锁，防止并发写入冲突"]
@@ -28,8 +28,8 @@ flowchart TD
 
     %% 动作连线
     Frontend -- "ws://host:8000/ws/progress/:task_id" --> Route
-    Route -- "⬆️ connect()" --> Manager
-    Workers -- "⬇️ send_json()" --> Manager
+    Route -- "connect()" --> Manager
+    Workers -- "send_json()" --> Manager
     
     %% 状态广播 (闭环回传给前端)
     Manager -. "状态推送" .-> Frontend

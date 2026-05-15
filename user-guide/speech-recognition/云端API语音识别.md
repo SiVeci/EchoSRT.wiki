@@ -1,4 +1,4 @@
-# ☁️ 云端 API 语音识别
+# [Cloud] 云端 API 语音识别
 
 EchoSRT 支持通过 OpenAI 兼容的 Audio API 进行云端语音识别（ASR）和语音翻译。您可以预设多套不同的 API 方案，应对不同的网络环境或服务商限制。
 
@@ -10,7 +10,7 @@ EchoSRT 支持通过 OpenAI 兼容的 Audio API 进行云端语音识别（ASR�
 
 ## 配置参数 (v1.1.0 多方案系统)
 
-在 **🔑 Whisper API** 标签页中，您可以通过顶部的下拉框一键切换 API 方案。
+在 **Whisper API** 标签页中，您可以通过顶部的下拉框一键切换 API 方案。
 
 ### 核心参数
 
@@ -34,7 +34,7 @@ EchoSRT 支持通过 OpenAI 兼容的 Audio API 进行云端语音识别（ASR�
 | `connect` | `15.0` | 3.0 秒 | TCP 握手超时 |
 | `read` | `300.0` | 30.0 秒 | 等待 API 响应的超时。大文件可能需要更长时间 |
 
-> ⚠️ `write` 超时固定为 60 秒，`pool` 超时固定为 10 秒。
+> [!] `write` 超时固定为 60 秒，`pool` 超时固定为 10 秒。
 
 ## 大文件切片机制
 
@@ -94,7 +94,7 @@ for idx, chunk in enumerate(audio_chunks):
     current_offset += get_audio_duration(chunk, fallback_duration=chunk_length_ms / 1000.0)
 ```
 
-> 🧊 **为什么叫"防雪崩"**：如果每片只按理论 300 秒偏移，实际时长 ±0.5 秒的误差会随切片数 N 线性累积，导致第 N 片的字幕完全错位。使用真实物理时长可以彻底消除此问题。
+> [Tip] **为什么叫"防雪崩"**：如果每片只按理论 300 秒偏移，实际时长 ±0.5 秒的误差会随切片数 N 线性累积，导致第 N 片的字幕完全错位。使用真实物理时长可以彻底消除此问题。
 
 ## 响应格式
 
@@ -232,7 +232,7 @@ def format_time(seconds: float) -> str:
 | 精度 | faster-whisper 同等 | 取决于服务商模型 |
 | 隐私 | 数据不出本机 | 音频上传至第三方 |
 | 最大时长 | 无限制 | 受 API 限制 (通常 25MB/文件) |
-| 说话人标注 | ❌ | ✅ (需 API 支持) |
+| 说话人标注 | [NO] | [OK] (需 API 支持) |
 - **OpenAI**：官方标准。
 - **Groq**：极速推理方案。
 - **Lemonfox / SiliconFlow**：增强型 API 代理。

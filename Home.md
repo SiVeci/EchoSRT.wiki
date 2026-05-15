@@ -1,22 +1,22 @@
-# 🎬 EchoSRT — 字幕工作台 (v1.2.2)
+# EchoSRT — 字幕工作台 (v1.2.2)
 
 **EchoSRT** 是一套高效的自动化视频翻译字幕流水线。它以 **FFmpeg + faster-whisper + LLM** 为核心引擎，提供从视频上传、媒体库扫描到字幕下载的一站式工作流方案。
 
 ---
 
-## 🌟 核心功能
+## 核心功能
 
 | 模块 | 能力 | 技术实现 |
 |------|------|----------|
-| 🎵&nbsp;**音频提取** | 从视频中提取 16kHz/mono WAV，支持音轨选择与时间段裁剪 | FFmpeg (`-map`, `-ss`, `-to`) |
-| 🎤&nbsp;**语音识别** | 本地 faster-whisper (CTranslate2) + 云端 OpenAI 兼容 API 双引擎 | `whisper_engine.py` / `api_transcribe.py` |
-| 🌍&nbsp;**字幕翻译** | LLM 异步并发翻译，支持上下文拼接防断档 | `translate.py` (asyncio + Semaphore) |
-| 📡&nbsp;**实时监控** | WebSocket 全双工通信与状态同步，流式传输进度可视化 | `ws_manager.py` |
-| 🐳&nbsp;**一键部署** | 基于 Docker Compose 的标准化部署，支持 CUDA/NVIDIA GPU 加速 | `docker-compose.yml` + `Dockerfile.gpu` |
+| [Audio] **音频提取** | 从视频中提取 16kHz/mono WAV，支持音轨选择与时间段裁剪 | FFmpeg (`-map`, `-ss`, `-to`) |
+| [ASR] **语音识别** | 本地 faster-whisper (CTranslate2) + 云端 OpenAI 兼容 API 双引擎 | `whisper_engine.py` / `api_transcribe.py` |
+| [Translate] **字幕翻译** | LLM 异步并发翻译，支持上下文拼接防断档 | `translate.py` (asyncio + Semaphore) |
+| [WebSocket] **实时监控** | WebSocket 全双工通信与状态同步，流式传输进度可视化 | `ws_manager.py` |
+| [Docker] **一键部署** | 基于 Docker Compose 的标准化部署，支持 CUDA/NVIDIA GPU 加速 | `docker-compose.yml` + `Dockerfile.gpu` |
 
 ---
 
-## 🏗️ 技术栈一览
+## [Arch] 技术栈一览
 
 | 架构层 | 技术选型 |
 | :--- | :--- |
@@ -28,7 +28,7 @@
 
 ---
 
-## 🚀 适用场景
+## [Start] 适用场景
 
 - **个人创作者**：为 YouTube/Bilibili 视频制作高质量双语字幕
 - **字幕组**：批量处理剧集，自动化提取→识别→翻译全流程
@@ -37,20 +37,20 @@
 
 ---
 
-## 📖 文档导航
+## [Guide] 文档导航
 
 | 章节 | 说明 |
 |------|------|
-| [🚀 入门指南](安装指南) | 安装、快速上手、配置详解 |
-| [📖 用户指南](音频提取) | 工作区管理、音频提取、语音识别、翻译、下载 |
-| [🏗️ 架构设计](架构总览) | 架构全景、流水线调度、WebSocket 通信、状态管理 |
-| [📡 API 参考](RESTAPI参考) | REST API 端点文档、WebSocket 消息格式 |
-| [🐳 部署运维](Docker部署) | Docker 部署、GPU 配置、NAS 指南、代理方案 |
-| [🛠️ 开发贡献](项目结构) | 项目结构、贡献指南、更新日志 |
+| [入门指南](安装指南) | 安装、快速上手、配置详解 |
+| [用户指南](音频提取) | 工作区管理、音频提取、语音识别、翻译、下载 |
+| [架构设计](架构总览) | 架构全景、流水线调度、WebSocket 通信、状态管理 |
+| [API 参考](RESTAPI参考) | REST API 端点文档、WebSocket 消息格式 |
+| [部署运维](Docker部署) | Docker 部署、GPU 配置、NAS 指南、代理方案 |
+| [开发贡献](项目结构) | 项目结构、贡献指南、更新日志 |
 
 ---
 
-## ⚡ 快速开始
+## [Quick] 快速开始
 
 ```bash
 # 1. 克隆仓库

@@ -1,4 +1,4 @@
-# 🌍 LLM 翻译
+# [Translate] LLM 翻译
 
 EchoSRT 集成 LLM（大语言模型）实现字幕翻译，支持任意 OpenAI 兼容的 Chat Completions API，将 `original.srt` 翻译为目标语言并输出 `translated.srt`。翻译引擎支持异步并发批量处理，可在保持字幕时间轴完整的前提下高效翻译长视频字幕。
 
@@ -8,24 +8,24 @@ EchoSRT 集成 LLM（大语言模型）实现字幕翻译，支持任意 OpenAI 
 
 ```mermaid
 flowchart TD
-    Input(["📥 输入:<br/>original.srt"]) --> Main
+    Input(["[In] 输入:<br/>original.srt"]) --> Main
 
-    subgraph Module ["📂 core/translate.py"]
+    subgraph Module ["[Core] core/translate.py"]
         direction TB
-        Main["⚡ run_llm_translation()<br/>(核心调度函数)"]
+        Main["[Quick] run_llm_translation()<br/>(核心调度函数)"]
         
-        Step1["📝 parse_srt()<br/>解析 SRT 为独立字幕块"]
-        Step2["🔄 translate_batch()<br/>异步并发翻译单个批次"]
-        Step3["🚀 asyncio.gather()<br/>N 个 Worker 并行处理"]
+        Step1["[Note] parse_srt()<br/>解析 SRT 为独立字幕块"]
+        Step2["[Loop] translate_batch()<br/>异步并发翻译单个批次"]
+        Step3["[Start] asyncio.gather()<br/>N 个 Worker 并行处理"]
         
         Main --- Step1
         Main --- Step2
         Main --- Step3
     end
 
-    Main --> Output(["📤 输出:<br/>translated.srt"])
+    Main --> Output(["[Out] 输出:<br/>translated.srt"])
 
-    Models[/"🤖 支持模型:<br/>OpenAI / DeepSeek / Claude / Ollama / ..."/] -. "调用 API" .-> Step2
+    Models[/"[LLM] 支持模型:<br/>OpenAI / DeepSeek / Claude / Ollama / ..."/] -. "调用 API" .-> Step2
 
     style Input fill:#f4f4f4,stroke:#666,stroke-width:2px
     style Output fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
@@ -50,7 +50,7 @@ flowchart TD
 
 ## 配置参数 (v1.1.0 多方案系统)
 
-在 **🤖 LLM 翻译** 标签页中，您可以通过顶部的 **“切换方案”** 下拉框快速在不同的 API 配置之间切换。
+在 **[LLM] LLM 翻译** 标签页中，您可以通过顶部的 **”切换方案”** 下拉框快速在不同的 API 配置之间切换。
 
 ### 核心参数
 

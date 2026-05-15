@@ -1,4 +1,4 @@
-# 🎤 本地 Whisper 识别
+# [ASR] 本地 Whisper 识别
 
 EchoSRT 集成了 [faster-whisper](https://github.com/Systran/faster-whisper) 作为本地离线语音识别引擎。faster-whisper 基于 CTranslate2 重新实现了 OpenAI Whisper 模型，在保持相同精度的前提下速度提升 **4 倍**，内存使用减少 **50%**。
 
@@ -10,11 +10,11 @@ EchoSRT 集成了 [faster-whisper](https://github.com/Systran/faster-whisper) �
 
 ```mermaid
 flowchart TD
-    Main(["🌐 FastAPI 主进程"])
-    Worker(["🧠 Whisper 推理子进程"])
+    Main(["[Net] FastAPI 主进程"])
+    Worker(["[AI] Whisper 推理子进程"])
     
-    Q_Task[("📥 任务 IPC 队列")]
-    Q_Result[("📤 结果 IPC 队列")]
+    Q_Task[("[In] 任务 IPC 队列")]
+    Q_Result[("[Out] 结果 IPC 队列")]
     
     Main -- "投递任务Payload" --> Q_Task
     Q_Task -- "轮询获取" --> Worker
@@ -23,7 +23,7 @@ flowchart TD
     
     subgraph SubProcess ["独立子进程 (Memory Isolation)"]
         Worker
-        Cache["📦 模型加载 (VRAM/RAM)"]
+        Cache["[State] 模型加载 (VRAM/RAM)"]
     end
     
     style Main fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
@@ -244,7 +244,7 @@ VAD（Voice Activity Detection）通过 Silero VAD 模型检测音频中的语�
 | `large-v2` | ~7 分钟 | ~40 分钟 | ~60 分钟 |
 | `distil-large-v2` | ~2.5 分钟 | ~15 分钟 | ~25 分钟 |
 
-> 📊 **注**：以上数据为估算值，实际速度受 CPU 核心数、磁盘 I/O、音频复杂度等多因素影响。
+> [Status] **注**：以上数据为估算值，实际速度受 CPU 核心数、磁盘 I/O、音频复杂度等多因素影响。
 
 ## 故障排除
 

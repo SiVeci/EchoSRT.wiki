@@ -1,4 +1,4 @@
-# 🖥️ GPU 环境配置
+# GPU 环境配置
 
 使用 NVIDIA GPU 加速语音识别，需要安装 NVIDIA 驱动 + Container Toolkit。faster-whisper 通过 CTranslate2 后端自动利用 CUDA / cuDNN。
 
