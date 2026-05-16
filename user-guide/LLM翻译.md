@@ -1,4 +1,4 @@
-# <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM1.5 8h13M8 1.5a10 4.5 0 010 13" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  LLM 翻译
+# <img src="icons/globe.svg" width="20" height="20" style="vertical-align:-3px"> LLM 翻译
 
 EchoSRT 集成 LLM（大语言模型）实现字幕翻译，支持任意 OpenAI 兼容的 Chat Completions API，将 `original.srt` 翻译为目标语言并输出 `translated.srt`。翻译引擎支持异步并发批量处理，可在保持字幕时间轴完整的前提下高效翻译长视频字幕。
 
@@ -50,7 +50,7 @@ flowchart TD
 
 ## 配置参数 (v1.1.0 多方案系统)
 
-在 **<svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M8 1l1.5 4.5h4.5l-3.5 2.5 1.5 4.5-3.5-2.5-3.5 2.5 1.5-4.5L3.5 5.5H8L9.5 1z" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> LLM 翻译** 标签页中，您可以通过顶部的 **”切换方案”** 下拉框快速在不同的 API 配置之间切换。
+在 **<img src="icons/star.svg" width="16" height="16" style="vertical-align:-2px"> LLM 翻译** 标签页中，您可以通过顶部的 **”切换方案”** 下拉框快速在不同的 API 配置之间切换。
 
 ### 核心参数
 

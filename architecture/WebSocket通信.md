@@ -1,4 +1,4 @@
-# <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M10 3.5a4 4 0 010 5.65L8.6 10.5M6 12.5a4 4 0 010-5.65L7.4 5.5" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  WebSocket 通信
+# <img src="icons/link.svg" width="20" height="20" style="vertical-align:-3px"> WebSocket 通信
 
 EchoSRT 使用 WebSocket 实现服务器与客户端的**全双工通信与状态同步**，将流水线各阶段的实时进度与流式传输数据即时传递到浏览器。
 

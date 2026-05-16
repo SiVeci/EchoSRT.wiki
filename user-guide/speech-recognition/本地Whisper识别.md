@@ -1,4 +1,4 @@
-# <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M5 1.5a3 3 0 016 0v5a3 3 0 01-6 0zM3 7a5 5 0 0010 0M8 12v2.5" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  本地 Whisper 识别
+# <img src="icons/mic.svg" width="20" height="20" style="vertical-align:-3px"> 本地 Whisper 识别
 
 EchoSRT 集成了 [faster-whisper](https://github.com/Systran/faster-whisper) 作为本地离线语音识别引擎。faster-whisper 基于 CTranslate2 重新实现了 OpenAI Whisper 模型，在保持相同精度的前提下速度提升 **4 倍**，内存使用减少 **50%**。
 
@@ -244,7 +244,7 @@ VAD（Voice Activity Detection）通过 Silero VAD 模型检测音频中的语�
 | `large-v2` | ~7 分钟 | ~40 分钟 | ~60 分钟 |
 | `distil-large-v2` | ~2.5 分钟 | ~15 分钟 | ~25 分钟 |
 
-> <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M2 13.5v-4M6 13.5v-7M10 13.5v-5M14 13.5v-2" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> **注**：以上数据为估算值，实际速度受 CPU 核心数、磁盘 I/O、音频复杂度等多因素影响。
+> <img src="icons/chart.svg" width="16" height="16" style="vertical-align:-2px"> **注**：以上数据为估算值，实际速度受 CPU 核心数、磁盘 I/O、音频复杂度等多因素影响。
 
 ## 故障排除
 

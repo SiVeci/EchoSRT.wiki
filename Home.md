@@ -8,15 +8,15 @@
 
 | 模块 | 能力 | 技术实现 |
 |------|------|----------|
-| <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M1.5 5.5h3l4-4v13l-4-4h-3zM11 4a5 5 0 010 8M13 1.5a9 9 0 010 13" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp;**音频提取** | 从视频中提取 16kHz/mono WAV，支持音轨选择与时间段裁剪 | FFmpeg (`-map`, `-ss`, `-to`) |
-| <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M5 1.5a3 3 0 016 0v5a3 3 0 01-6 0zM3 7a5 5 0 0010 0M8 12v2.5" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp;**语音识别** | 本地 faster-whisper (CTranslate2) + 云端 OpenAI 兼容 API 双引擎 | `whisper_engine.py` / `api_transcribe.py` |
-| <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM1.5 8h13M8 1.5a10 4.5 0 010 13" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp;**字幕翻译** | LLM 异步并发翻译，支持上下文拼接防断档 | `translate.py` (asyncio + Semaphore) |
-| <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M10 3.5a4 4 0 010 5.65L8.6 10.5M6 12.5a4 4 0 010-5.65L7.4 5.5" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp;**实时监控** | WebSocket 全双工通信与状态同步，流式传输进度可视化 | `ws_manager.py` |
-| <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M1.5 5l6.5-3.5L14.5 5M1.5 5v6l6.5 3.5M14.5 5v6L8 14.5M1.5 5l6.5 3.5M14.5 5L8 8.5M8 8.5v6" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp;**一键部署** | 基于 Docker Compose 的标准化部署，支持 CUDA/NVIDIA GPU 加速 | `docker-compose.yml` + `Dockerfile.gpu` |
+| <img src="icons/speaker.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**音频提取** | 从视频中提取 16kHz/mono WAV，支持音轨选择与时间段裁剪 | FFmpeg (`-map`, `-ss`, `-to`) |
+| <img src="icons/mic.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**语音识别** | 本地 faster-whisper (CTranslate2) + 云端 OpenAI 兼容 API 双引擎 | `whisper_engine.py` / `api_transcribe.py` |
+| <img src="icons/globe.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**字幕翻译** | LLM 异步并发翻译，支持上下文拼接防断档 | `translate.py` (asyncio + Semaphore) |
+| <img src="icons/link.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**实时监控** | WebSocket 全双工通信与状态同步，流式传输进度可视化 | `ws_manager.py` |
+| <img src="icons/box.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**一键部署** | 基于 Docker Compose 的标准化部署，支持 CUDA/NVIDIA GPU 加速 | `docker-compose.yml` + `Dockerfile.gpu` |
 
 ---
 
-## <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M1.5 4l6.5-3 6.5 3M1.5 8l6.5 3 6.5-3M1.5 12l6.5 3 6.5-3" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 技术栈一览
+## <img src="icons/layers.svg" width="20" height="20" style="vertical-align:-3px"> 技术栈一览
 
 | 架构层 | 技术选型 |
 | :--- | :--- |
@@ -28,7 +28,7 @@
 
 ---
 
-## <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M4.5 2.5l9 5.5-9 5.5v-11z" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 适用场景
+## <img src="icons/play.svg" width="20" height="20" style="vertical-align:-3px"> 适用场景
 
 - **个人创作者**：为 YouTube/Bilibili 视频制作高质量双语字幕
 - **字幕组**：批量处理剧集，自动化提取→识别→翻译全流程
@@ -37,7 +37,7 @@
 
 ---
 
-## <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M2.5 2.5h5l2 2 2-2h2v11h-2l-2-2-2 2h-5zM8 4.5v9" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 文档导航
+## <img src="icons/book.svg" width="20" height="20" style="vertical-align:-3px"> 文档导航
 
 | 章节 | 说明 |
 |------|------|
@@ -50,7 +50,7 @@
 
 ---
 
-## <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M8.5 1.5l-5 8h3l-1 5 5-8h-3l1-5z" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 快速开始
+## <img src="icons/zap.svg" width="20" height="20" style="vertical-align:-3px"> 快速开始
 
 ```bash
 # 1. 克隆仓库

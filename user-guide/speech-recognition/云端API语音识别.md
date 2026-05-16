@@ -1,4 +1,4 @@
-# <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M4 11a4 4 0 01-.5-7.97A5.5 5.5 0 0114 6.5v.5a3.5 3.5 0 01-1 6.86H4.5z" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  云端 API 语音识别
+# <img src="icons/cloud.svg" width="20" height="20" style="vertical-align:-3px"> 云端 API 语音识别
 
 EchoSRT 支持通过 OpenAI 兼容的 Audio API 进行云端语音识别（ASR）和语音翻译。您可以预设多套不同的 API 方案，应对不同的网络环境或服务商限制。
 
@@ -34,7 +34,7 @@ EchoSRT 支持通过 OpenAI 兼容的 Audio API 进行云端语音识别（ASR�
 | `connect` | `15.0` | 3.0 秒 | TCP 握手超时 |
 | `read` | `300.0` | 30.0 秒 | 等待 API 响应的超时。大文件可能需要更长时间 |
 
-> <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M8 1.5l7 13H1l7-13zM8 6v3M8 11.5v.5" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> `write` 超时固定为 60 秒，`pool` 超时固定为 10 秒。
+> <img src="icons/alert.svg" width="16" height="16" style="vertical-align:-2px"> `write` 超时固定为 60 秒，`pool` 超时固定为 10 秒。
 
 ## 大文件切片机制
 
@@ -94,7 +94,7 @@ for idx, chunk in enumerate(audio_chunks):
     current_offset += get_audio_duration(chunk, fallback_duration=chunk_length_ms / 1000.0)
 ```
 
-> <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M8 1.5a4 4 0 00-1.5 7.7V11a1 1 0 001 1h1a1 1 0 001-1V9.2A4 4 0 008 1.5zM7 13.5h2M7.5 14.5h1" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> **为什么叫"防雪崩"**：如果每片只按理论 300 秒偏移，实际时长 ±0.5 秒的误差会随切片数 N 线性累积，导致第 N 片的字幕完全错位。使用真实物理时长可以彻底消除此问题。
+> <img src="icons/bulb.svg" width="16" height="16" style="vertical-align:-2px"> **为什么叫"防雪崩"**：如果每片只按理论 300 秒偏移，实际时长 ±0.5 秒的误差会随切片数 N 线性累积，导致第 N 片的字幕完全错位。使用真实物理时长可以彻底消除此问题。
 
 ## 响应格式
 
@@ -232,7 +232,7 @@ def format_time(seconds: float) -> str:
 | 精度 | faster-whisper 同等 | 取决于服务商模型 |
 | 隐私 | 数据不出本机 | 音频上传至第三方 |
 | 最大时长 | 无限制 | 受 API 限制 (通常 25MB/文件) |
-| 说话人标注 | <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> | <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M2.5 8l3.5 3.5 7.5-7.5" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> (需 API 支持) |
+| 说话人标注 | <img src="icons/x.svg" width="16" height="16" style="vertical-align:-2px"> | <img src="icons/check.svg" width="16" height="16" style="vertical-align:-2px"> (需 API 支持) |
 - **OpenAI**：官方标准。
 - **Groq**：极速推理方案。
 - **Lemonfox / SiliconFlow**：增强型 API 代理。

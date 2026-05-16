@@ -1,4 +1,4 @@
-# <svg width="20" height="20" viewBox="0 0 16 16" style="vertical-align:-3px"><path d="M1.5 5l6.5-3.5L14.5 5M1.5 5v6l6.5 3.5M14.5 5v6L8 14.5M1.5 5l6.5 3.5M14.5 5L8 8.5M8 8.5v6" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  Docker 部署
+# <img src="icons/box.svg" width="20" height="20" style="vertical-align:-3px"> Docker 部署
 
 EchoSRT 提供预构建的 Docker 镜像，支持一键启动 CPU 或 GPU 版本，适配各类 NAS 和服务器环境。
 
