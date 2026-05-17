@@ -26,43 +26,57 @@ flowchart TD
     Main --> Output(["⇧ 输出:<br/>translated.srt"])
 
     Models[/"✦ 支持模型:<br/>OpenAI / DeepSeek / Claude / Ollama / ..."/] -. "调用 API" .-> Step2
+        LocalEngine[/"✺ 本地引擎:<br/>llama.cpp (GGUF)"/] -. "本地推理" .-> Step2
 
-    style Input fill:#f4f4f4,stroke:#666,stroke-width:2px
-    style Output fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style Module fill:#f6f8fa,stroke:#d1d5da,stroke-width:2px
-    style Main fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
-    style Models fill:#fff8e1,stroke:#ffb300,stroke-width:2px
-```
+        style Input fill:#f4f4f4,stroke:#666,stroke-width:2px
+        style Output fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+        style Module fill:#f6f8fa,stroke:#d1d5da,stroke-width:2px
+        style Main fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
+        style Models fill:#fff8e1,stroke:#ffb300,stroke-width:2px
+        style LocalEngine fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    ```
 
-## 翻译流程详解
+    ## 翻译流程详解
 
-### 第一阶段：SRT 解析
+    ### 第一阶段：SRT 解析
 
-每个元素是一个完整的 SRT 块（序号 + 时间轴 + 文本）。系统会自动处理换行符并清洗 DeepSeek R1 等模型的思考标签。
+    每个元素是一个完整的 SRT 块（序号 + 时间轴 + 文本）。系统会自动处理换行符并清洗 DeepSeek R1 等模型的思考标签。
 
-### 第二阶段：分批与上下文注入
+    ### 第二阶段：分批与上下文注入
 
-系统会将字幕分批发送给大模型，并自动注入上一批的结尾作为上下文参考，以确保翻译的连贯性。
+    系统会将字幕分批发送给大模型，并自动注入上一批的结尾作为上下文参考，以确保翻译的连贯性。
 
-### 第三阶段：异步并发翻译
+    ### 第三阶段：异步并发翻译
 
-通过 `Semaphore` 严格控制并发数，防止触发 API 限流。
+    通过 `Semaphore` 严格控制并发数，防止触发 API 限流。对于本地模型，翻译请求会被有序下发至本地推理引擎。
 
-## 配置参数 (v1.1.0 多方案系统)
+    ## 翻译引擎选择 (v1.2.3 增强)
 
-在 **<img src="icons/star.svg" width="16" height="16" style="vertical-align:-2px"> LLM 翻译** 标签页中，您可以通过顶部的 **”切换方案”** 下拉框快速在不同的 API 配置之间切换。
+    EchoSRT 现在支持两种翻译模式，可在“翻译设置”面板顶部的 **引擎类型** 中切换。
 
-### 核心参数
+    ### 1. API 模式 (云端 API)
 
-| 参数 | 说明 |
-|------|------|
-| `API Base URL` | 兼容 OpenAI 格式的接口地址。 |
-| `API Key` | 您的 API 访问密钥。 |
-| `Model Name` | 模型名称（如 gpt-4o, deepseek-chat）。支持点击刷新图标自动拉取。 |
-| `翻译批次大小` | 每次发给模型的字幕行数。建议 30-80。 |
-| `并发请求数` | 同时进行的翻译请求数。注意不要超过 API 提供商的限制。 |
+    支持任何实现 `/v1/chat/completions` 端点的服务。
 
-### 多方案管理
+    | 参数 | 说明 |
+    |------|------|
+    | `API Base URL` | 兼容 OpenAI 格式的接口地址。 |
+    | `API Key` | 您的 API 访问密钥。 |
+    | `Model Name` | 模型名称（如 gpt-4o, deepseek-chat）。支持点击刷新图标自动拉取。 |
+    | `并发请求数` | 同时进行的翻译请求数。注意不要超过 API 提供商的限制。 |
+
+    ### 2. 本地模式 (Local llama.cpp)
+
+    使用 `llama-cpp-python` 驱动本地 GGUF 模型，无需网络连接，完全隐私。
+
+    | 参数 | 说明 |
+    |------|------|
+    | `模型路径` | `.gguf` 模型文件的绝对路径。 |
+    | `GPU 层数` | 卸载到 GPU 的层数。显存足够时建议设为 -1 (全部卸载)。 |
+    | `上下文窗口` | 模型处理的最大 Token 数（如 4096, 8192）。 |
+    | `空闲卸载` | 任务结束后多长时间自动释放显存（秒）。 |
+
+    ## 兼容的 LLM 服务 (API 模式)
 
 点击方案选择器右侧的“设置”按钮，可以执行以下操作：
 - **新增方案**：克隆当前配置。
