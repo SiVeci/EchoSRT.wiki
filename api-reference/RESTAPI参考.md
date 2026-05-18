@@ -116,11 +116,24 @@ EchoSRT 所有 HTTP 接口基于 FastAPI 构建，前端通过 `api.js` 中的�
 
 ## LLM / ASR 模型发现
 
-### GET `/api/llm/models?api_key=...&base_url=...`
+### POST `/api/llm/models`
 从指定的 LLM 提供商拉取可用模型列表（OpenAI 兼容接口）。
 
-### GET `/api/asr/models?api_key=...&base_url=...`
+**请求体**: `{ "api_key": "sk-...", "base_url": "https://api.openai.com/v1" }`
+
+**响应**: `["gpt-4o", "gpt-4o-mini", ...]`
+
+### POST `/api/asr/models`
 从指定的 ASR 提供商拉取可用模型列表。
+
+**请求体**: `{ "api_key": "sk-...", "base_url": "https://api.openai.com/v1" }`
+
+**响应**: `["whisper-1", ...]`（自动过滤包含 whisper/asr/audio 等关键词的模型）
+
+### GET `/api/llm/local_models`
+获取本地 `models/llm/` 目录下可用的 GGUF 模型文件列表。
+
+**响应**: `["models/llm/model.gguf", ...]`
 
 ---
 
@@ -182,4 +195,3 @@ EchoSRT 所有 HTTP 接口基于 FastAPI 构建，前端通过 `api.js` 中的�
 
 - [WebSocket 通信](WebSocket通信) — 实时推送协议
 - [流水线调度](流水线引擎) — 任务执行流程
-[流水线调度](流水线引擎) — 任务执行流程

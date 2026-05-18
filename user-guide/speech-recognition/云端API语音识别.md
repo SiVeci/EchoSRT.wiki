@@ -29,6 +29,19 @@ EchoSRT 支持通过 OpenAI 兼容的 Audio API 进行云端语音识别（ASR�
 
 ## 兼容服务商
 
+任何实现了 `/v1/audio/transcriptions` 端点的服务均可接入：
+
+| 服务商 | base_url | 备注 |
+|--------|----------|------|
+| **OpenAI** | `https://api.openai.com/v1` | 官方服务 |
+| **Groq** | `https://api.groq.com/openai/v1` | 超低延迟，支持 whisper-large-v3 |
+| **DeepInfra** | `https://api.deepinfra.com/v1/openai` | 支持多种开源 Whisper 模型 |
+| **Together AI** | `https://api.together.xyz/v1` | 高并发支持 |
+| **SiliconFlow** | `https://api.siliconflow.cn/v1` | 国内高速访问 |
+| **本地 Ollama** | `http://localhost:11434/v1` | 完全离线，需自行部署 Whisper 模型 |
+
+## 超时配置
+
 | 参数 | 默认值 | 下限 | 说明 |
 |------|--------|------|------|
 | `connect` | `15.0` | 3.0 秒 | TCP 握手超时 |
@@ -233,10 +246,6 @@ def format_time(seconds: float) -> str:
 | 隐私 | 数据不出本机 | 音频上传至第三方 |
 | 最大时长 | 无限制 | 受 API 限制 (通常 25MB/文件) |
 | 说话人标注 | <img src="icons/x.svg" width="16" height="16" style="vertical-align:-2px"> | <img src="icons/check.svg" width="16" height="16" style="vertical-align:-2px"> (需 API 支持) |
-- **OpenAI**：官方标准。
-- **Groq**：极速推理方案。
-- **Lemonfox / SiliconFlow**：增强型 API 代理。
-- **自建服务**：兼容 OpenAI API 规范的本地 Whisper 接口。
 
 ## 故障排除
 

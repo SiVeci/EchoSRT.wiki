@@ -37,11 +37,27 @@ export const uploadAsset = (file, assetType, taskId, onProgress) => {
 | `restoreConfig()` | `POST /api/config/restore` | 恢复默认配置 |
 | `uploadAsset(...)` | `POST /api/upload/{type}` | 带进度的文件上传 |
 | `executeTask(...)` | `POST /api/task/execute` | 启动异步工作流 |
+| `retryTask(id)` | `POST /api/task/{id}/retry` | 重试中断/出错的任务（断点续传） |
+| `cancelTask(id)` | `POST /api/task/{id}/cancel` | 中断单个正在执行的任务 |
+| `cancelAllTasks()` | `POST /api/tasks/cancel_all` | 中断所有正在执行的任务 |
 | `getTasks()` | `GET /api/tasks` | 获取工作区所有任务 |
 | `getTaskAssets(id)` | `GET /api/task/{id}/assets` | 获取单个任务资产详情 |
-| `deleteTask(id)` | `DELETE /api/task/{id}` | 彻底删除任务 |
+| `deleteTask(id)` | `DELETE /api/task/{id}` | 彻底删除任务及其所有关联状态 |
+| `deleteTaskAsset(id, type)` | `DELETE /api/task/{id}/asset/{type}` | 删除任务下的特定资产 (video/audio/original/translated) |
+| `reorderTasks(ids)` | `POST /api/tasks/reorder` | 批量调整任务排序 |
+| `downloadAsset(id, type)` | `GET /api/download/{id}?type=...` | 下载产物 (original/translated/audio/video) |
 | `getTaskStatus(id)` | `GET /api/task/{id}/status` | 查询任务最新状态快照 |
 | `getPipelineStatus()` | `GET /api/pipeline/status` | 获取全局流水线概览 |
+| `getModels()` | `GET /api/models` | 获取本地 Whisper 模型列表及下载状态 |
+| `deleteModel(id)` | `DELETE /api/models/{id}` | 删除已下载的模型文件 |
+| `downloadModel(id, settings)` | `POST /api/models/{id}/download` | 触发后台异步下载模型 |
+| `getDownloadStatus()` | `GET /api/models/download_status` | 获取模型下载进度 |
+| `getLLMModels(apiKey, baseUrl)` | `POST /api/llm/models` | 拉取 LLM 可用模型列表 |
+| `getLocalLLMModels()` | `GET /api/llm/local_models` | 获取本地 GGUF 模型列表 |
+| `getASRModels(apiKey, baseUrl)` | `POST /api/asr/models` | 拉取 ASR 可用模型列表 |
+| `getSystemInfo()` | `GET /api/system/info` | 获取后端系统信息 (CPU/GPU) |
+| `getLanguages()` | `GET /api/languages` | 获取支持的语言代码列表 |
+| `testProxy(url)` | `POST /api/proxy/test` | 测试代理连通性 |
 
 ---
 
