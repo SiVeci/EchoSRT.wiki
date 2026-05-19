@@ -99,7 +99,7 @@ RUN apt-get install ffmpeg gosu  # 安装 FFmpeg + 权限工具
 RUN pip install -r requirements.txt
 COPY . .
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "app.py"]
 ```
 
 ### 关键设计

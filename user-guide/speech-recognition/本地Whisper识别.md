@@ -15,8 +15,11 @@ flowchart TD
     
     Q_Task[("⇩ 任务 IPC 队列")]
     Q_Result[("⇧ 结果 IPC 队列")]
+    GPU_Lock[("◉ gpu_lock<br/>显存互斥锁")]
     
-    Main -- "投递任务Payload" --> Q_Task
+    Main -- "1. 获取 gpu_lock" --> GPU_Lock
+    GPU_Lock -- "2. 释放本地 LLM 显存" --> Main
+    Main -- "3. 投递任务Payload" --> Q_Task
     Q_Task -- "轮询获取" --> Worker
     Worker -- "实时进度推送" --> Q_Result
     Q_Result -- "监听并广播" --> Main
@@ -28,6 +31,7 @@ flowchart TD
     
     style Main fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
     style Worker fill:#fff8e1,stroke:#ffb300,stroke-width:2px
+    style GPU_Lock fill:#ffebee,stroke:#d32f2f,stroke-width:2px
     style SubProcess fill:#fafafa,stroke:#999,stroke-dasharray: 5 5
 ```
 
