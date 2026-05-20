@@ -58,7 +58,7 @@ git clone https://github.com/SiVeci/EchoSRT.git
 cd EchoSRT
 
 # 2. Docker Compose 一键启动
-docker compose up -d
+docker compose up -d echosrt-cpu
 
 # 3. 访问 Web UI
 open http://localhost:8000
