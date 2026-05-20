@@ -10,7 +10,9 @@
   - **语音识别**
     - [本地 Whisper 识别](本地Whisper识别)
     - [云端 API 语音识别](云端API语音识别)
-  - [LLM 翻译](LLM翻译)
+  - **LLM 翻译**
+    - [云端 API 翻译](API翻译)
+    - [本地 LLM 翻译](本地LLM翻译)
   - [媒体库扫描](媒体库扫描)
   - [结果下载与文件管理](结果下载与文件管理)
 - **<img src="icons/layers.svg" width="16" height="16" style="vertical-align:-2px"> 系统架构**
