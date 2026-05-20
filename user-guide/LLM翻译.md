@@ -26,7 +26,9 @@ flowchart TD
     Main --> Output(["⇧ 输出:<br/>translated.srt"])
 
     Models[/"✦ 支持模型:<br/>OpenAI / DeepSeek / Claude / Ollama / ..."/] -. "调用 API" .-> Step2
-        LocalEngine[/"✺ 本地引擎:<br/>llama.cpp (GGUF)"/] -. "本地推理" .-> Step2
+        LocalEngine[/"✺ 本地引擎:<br/>llama.cpp (GGUF)"/] -.-> GLock{{"🔒 gpu_lock<br/>显存互斥"}}
+        GLock -. "排队获取" .-> Step2
+        WhisperLocal[/"✎ 本地 Whisper<br/>优先占用"/] -. "优先级更高" .-> GLock
 
         style Input fill:#f4f4f4,stroke:#666,stroke-width:2px
         style Output fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
@@ -34,6 +36,8 @@ flowchart TD
         style Main fill:#e6f3ff,stroke:#0366d6,stroke-width:2px
         style Models fill:#fff8e1,stroke:#ffb300,stroke-width:2px
         style LocalEngine fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+        style GLock fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+        style WhisperLocal fill:#fff8e1,stroke:#ffb300,stroke-width:2px
     ```
 
     ## 翻译流程详解
