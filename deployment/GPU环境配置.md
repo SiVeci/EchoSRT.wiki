@@ -104,6 +104,21 @@ docker compose up -d echosrt-gpu
 | `large-v2` | ~3 GB | 6 GB | 8 GB+ | 最佳精度 |
 | `large-v3` | ~3 GB | 6 GB | 8 GB+ | 最新模型 |
 
+## 本地 LLM (GGUF) 与显存互斥机制 (v1.3.0)
+
+当使用本地离线翻译引擎时，显存需求取决于 GGUF 模型的参数量与量化等级：
+
+| 模型 | 参数量 | 显存占用 (Q4_K_M) | 说明 |
+|------|--------|-------------------|------|
+| Qwen2-1.5B | 1.5B | ~1.5 GB | 极速翻译、低显存需求 |
+| Llama-3-8B | 8B | ~5.5 GB | 高质量翻译、推荐 8GB+ 显存 |
+
+### 🔒 GPU 显存互斥锁 (`gpu_lock`)
+
+由于 Whisper 和 LLM 通常会各自分配大量显存，同时加载可能导致 OOM。EchoSRT 默认开启 **`vram_mutual_exclusion`**：
+1. 当本地 ASR 运行时，LLM 翻译任务将静默排队退让。
+2. 当 LLM 任务获取锁后，会向 Whisper 子进程发送 `UNLOAD` 指令，彻底释放识别引擎占用的显存，然后再加载 LLM 模型进行推理。
+
 ---
 
 ## GPU 推理性能参考

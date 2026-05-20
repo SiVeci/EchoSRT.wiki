@@ -104,7 +104,7 @@ CMD ["python", "app.py"]
 
 ### 关键设计
 
-1. **gosu 降权**: entrypoint 根据 `PUID`/`PGID` 创建非 root 用户，以普通用户身份运行 uvicorn
+1. **gosu 降权**: entrypoint 根据 `PUID`/`PGID` 创建非 root 用户，以普通用户身份运行 `python app.py`
 2. **浅层 chown**: 使用 `find -maxdepth 1` 而非递归 chown，防止巨量模型碎片文件引发启动假死
 3. **配置兜底**: 将 `config.example.json` 备份到 `/app/` 根目录；如果挂载的 config 目录为空，自动恢复
 

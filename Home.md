@@ -9,8 +9,8 @@
 | 模块 | 能力 | 技术实现 |
 |------|------|----------|
 | <img src="icons/speaker.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**音频提取** | 从视频中提取 16kHz/mono WAV，支持音轨选择与时间段裁剪 | FFmpeg (`-map`, `-ss`, `-to`) |
-| <img src="icons/mic.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**语音识别** | 本地 faster-whisper (CTranslate2) + 云端 OpenAI 兼容 API 双引擎 | `whisper_engine.py` / `api_transcribe.py` |
-| <img src="icons/globe.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**字幕翻译** | LLM 异步并发翻译，支持上下文拼接防断档 | `translate.py` (asyncio + Semaphore) |
+| <img src="icons/mic.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**语音识别** | 本地 faster-whisper + 云端 OpenAI 兼容 API。支持 25MB+ 物理切片、说话人识别与词级时间戳 | `whisper_engine.py` / `api_transcribe.py` |
+| <img src="icons/globe.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**字幕翻译** | LLM 异步并发 API 翻译 + 基于 GGUF 的本地离线翻译。支持 GPU 显存互斥调度 | `translate.py` / `local_llm_manager.py` |
 | <img src="icons/link.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**实时监控** | WebSocket 全双工通信与状态同步，流式传输进度可视化 | `ws_manager.py` |
 | <img src="icons/box.svg" width="16" height="16" style="vertical-align:-2px">&nbsp;**一键部署** | 基于 Docker Compose 的标准化部署，支持 CUDA/NVIDIA GPU 加速 | `docker-compose.yml` + `Dockerfile.gpu` |
 
@@ -22,7 +22,7 @@
 | :--- | :--- |
 | **前端** | Vue 3 + Element Plus |
 | **后端** | FastAPI (Python 3.9 - 3.13) + asyncio |
-| **引擎** | FFmpeg + faster-whisper (CTranslate2) + OpenAI SDK |
+| **引擎** | FFmpeg + faster-whisper + llama-cpp-python (GGUF) + OpenAI SDK |
 | **通信** | REST API + WebSocket |
 | **部署** | Docker / Docker Compose + NVIDIA Container Toolkit |
 
